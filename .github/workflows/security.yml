@@ -23,7 +23,7 @@ jobs:
     name: Advisory audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:
@@ -56,7 +56,7 @@ jobs:
     name: Cargo deny
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:
@@ -70,7 +70,7 @@ jobs:
     name: Security suite
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:
@@ -98,7 +98,7 @@ jobs:
     name: Panic-path lints
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:

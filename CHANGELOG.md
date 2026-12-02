@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.3
+
+- Security: every lockfile (crate, Python binding, fuzz) refreshed to url
+  2.5.9 (RUSTSEC-2026-0592: `Url::origin()` overflowed the stack on nested
+  `blob:` URLs), with form_urlencoded 1.2.3, which url 2.5.9 requires. This
+  crate never calls `Url::origin()`; the refresh clears the advisory from the
+  lockfiles the PyPI wheels are built from. The crate's own lockfile also
+  moves to rustix 1.1.6 (RUSTSEC-2026-0486, unsound; dev-dependencies only), and
+  all three replace the yanked pin-project-lite 0.2.17 with 0.2.19.
+- `scripts/ci-local.sh` follows CI again: it checks that `Cargo.lock` matches
+  the sibling checkout, covers the `mirror` feature combinations and the
+  `fuzz_mirror_manifest` target, audits all three lockfiles, and exempts
+  `src/join.rs` from the `Arc` rule as the Security workflow does (the gate
+  failed locally on every run).
+- Workflows use actions/checkout v5 (Node 24).
+- Docs: the README's dependency lines name 0.4, not 0.2; `deny.toml` no
+  longer describes the crate as proprietary.
+- No API or behaviour change.
+
 ## 0.4.2
 
 - Security: every lockfile (crate, Python binding, fuzz) refreshed to

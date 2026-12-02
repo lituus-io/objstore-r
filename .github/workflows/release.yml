@@ -23,7 +23,7 @@ jobs:
     name: Version gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:
@@ -47,7 +47,7 @@ jobs:
     needs: version-gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Fetch the pinned sibling repositories
@@ -100,7 +100,7 @@ jobs:
           - { name: macos-arm64, runner: macos-15, target: aarch64-apple-darwin, args: "" }
           - { name: windows-x86_64, runner: windows-latest, target: x86_64-pc-windows-msvc, args: "" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:
@@ -145,7 +145,7 @@ jobs:
     needs: version-gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:
@@ -195,7 +195,7 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref, '-')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch the pinned sibling repositories
         shell: bash
         env:
