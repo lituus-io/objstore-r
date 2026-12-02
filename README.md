@@ -20,11 +20,11 @@ the bytes of a local file, and moving a store between disk and a bucket is a
 plain copy.
 
 ```toml
-uu-objstore-r = "0.2"                                      # LocalDir + Mem, no HTTP stack
-uu-objstore-r = { version = "0.2", features = ["http"] }   # + authorised HTTPS transport
-uu-objstore-r = { version = "0.2", features = ["gcs"] }    # + Google Cloud Storage (implies http)
-uu-objstore-r = { version = "0.2", features = ["mirror"] } # + graph-r store mirroring
-uu-objstore-r = { version = "0.2", features = ["gzip"] }   # + per-object Content-Encoding: gzip
+uu-objstore-r = "0.4"                                      # LocalDir + Mem, no HTTP stack
+uu-objstore-r = { version = "0.4", features = ["http"] }   # + authorised HTTPS transport
+uu-objstore-r = { version = "0.4", features = ["gcs"] }    # + Google Cloud Storage (implies http)
+uu-objstore-r = { version = "0.4", features = ["mirror"] } # + graph-r store mirroring
+uu-objstore-r = { version = "0.4", features = ["gzip"] }   # + per-object Content-Encoding: gzip
 ```
 
 ```rust
@@ -227,7 +227,7 @@ view = memoryview(store.get("state/HEAD"))           # zero-copy
 | Security | `tests/security.rs` — hostile keys, symlink escapes, nesting collisions, and a scripted HTTP server that redirects, over-sends, fails transiently, loses responses and refuses auth |
 | Transfers | `tests/transfer.rs` — a local double of the JSON API (`tests/support/gcs_mock.rs`) that throttles, drops and stalls connections, expires sessions, replaces objects mid-read and sends hostile range headers; request counts are asserted exactly |
 | Live transfers | `tests/transfer_live.rs` — 64 and 300 MiB round trips, 100 MiB each way through a 1 MiB/s CONNECT proxy (`tests/support/throttle_proxy.rs`, chained through `HTTPS_PROXY` when set), and a tunnel killed mid-transfer each way; runs only with `OBJSTORE_GCS_TEST_BUCKET` |
-| Fuzz | `fuzz/` — key grammar and GCS response parsing (`cargo fuzz run fuzz_key`) |
+| Fuzz | `fuzz/` — key grammar, GCS response parsing, mirror manifests, gzip decoding and request policies (`cargo fuzz run fuzz_key`) |
 | Benchmarks | `benches/objstore_bench.rs` (criterion) |
 | Supply chain | `cargo deny`, `cargo audit` |
 

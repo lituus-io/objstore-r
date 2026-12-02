@@ -19,7 +19,8 @@ yanked = "warn"
 # A vulnerability deliberately accepted must be listed here WITH a reason, never
 # silently suppressed by loosening the gate above. The fix for a vulnerability
 # is normally `cargo update -p <crate>` in each lockfile (root, bindings/python,
-# fuzz).
+# fuzz). When the new version needs a newer dependency that is also locked,
+# name both (`cargo update -p url -p form_urlencoded`).
 ignore = []
 
 [licenses]
@@ -41,7 +42,7 @@ allow = [
     "MPL-2.0",
     "CC0-1.0",
     # Added after the first CI run rejected real dependencies. All three are
-    # permissive and compatible with shipping a proprietary binary:
+    # permissive and compatible with AGPL-3.0-or-later:
     #   NCSA                 University of Illinois/NCSA -- BSD+MIT hybrid,
     #                        reached via "(MIT OR Apache-2.0) AND NCSA".
     #   CDLA-Permissive-2.0  Community Data License Agreement, permissive
@@ -53,8 +54,9 @@ allow = [
     "BSL-1.0",
 ]
 
-# This crate is proprietary and publish = false; cargo-deny must not flag the
-# workspace's own members for lacking an SPDX-allowed license.
+# The unpublished helper crates (bindings/python, fuzz: `publish = false`) are
+# not flagged for their own license field; the published crate is AGPL and is
+# checked against the list above.
 [licenses.private]
 ignore = true
 
